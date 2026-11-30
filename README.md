@@ -124,8 +124,8 @@ tests/          pytest suite
 
 SMS Spam Collection by Tiago A. Almeida and José María Gómez Hidalgo, from the UCI Machine
 Learning Repository, under CC BY 4.0. Built with scikit-learn and NumPy. Fonts: Fraunces and
-IBM Plex Sans (SIL Open Font License). This project was built with AI-assisted coding; the
-model, numbers and tests were run and checked by me.
+IBM Plex Sans (SIL Open Font License). This project was built with AI-assisted coding. Every number in it
+comes from a script in this repository and can be re-run.
 
 ## Licence
 
