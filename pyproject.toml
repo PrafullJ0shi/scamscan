@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "scamscan"
+version = "0.1.0"
+description = "Offline SMS scam checker: a small TF-IDF and logistic regression model that runs in Python or in the browser"
+readme = "README.md"
+license = {text = "MIT"}
+authors = [{name = "Prafull Joshi", email = "prafulljoshi92@gmail.com"}]
+requires-python = ">=3.10"
+dependencies = ["scikit-learn>=1.3", "numpy>=1.24"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+
+[project.scripts]
+scamscan = "scamscan.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
