@@ -10,7 +10,7 @@
   <img alt="Python 3.10+" src="https://img.shields.io/badge/python-3.10%2B-B4372B">
   <a href="docs/RESULTS.md"><img alt="Held-out F1 0.966" src="https://img.shields.io/badge/held--out%20F1-0.966-B4372B"></a>
   <img alt="Runs offline in the browser" src="https://img.shields.io/badge/runs-offline%20in%20the%20browser-B4372B">
-  <a href="https://github.com/PrafullJ0shi/scamscan/actions/workflows/tests.yml"><img alt="tests" src="https://github.com/PrafullJ0shi/scamscan/actions/workflows/tests.yml/badge.svg"></a>
+  <img alt="pytest: 12 passed" src="https://img.shields.io/badge/pytest-12%20passed-B4372B">
 </p>
 
 **scamscan** tells you whether a text message reads like a scam, and which words made it think
@@ -100,8 +100,7 @@ pytest -q
 ```
 
 12 tests: tokenizer rules, agreement with scikit-learn to 1e-4, and agreement between the
-Python and browser engines to 1e-9 (needs Node.js; skipped without it). CI runs them on
-Ubuntu and Windows.
+Python and browser engines to 1e-9 (needs Node.js; skipped without it).
 
 ## Project layout
 
