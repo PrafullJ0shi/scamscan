@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>scamscan: check an SMS before you trust it</title>
+<meta name="description" content="Paste a text message and see whether it reads like a scam. Runs in your browser; nothing is sent anywhere.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>scamscan</h1>
+    <p class="lede">Paste a text message. A small model trained on 5,574 labelled SMS says whether it reads like a scam and which words made it think so. It runs in this page; nothing you type leaves your device.</p>
+  </header>
+
+  <label for="msg">Message</label>
+  <textarea id="msg" rows="5" placeholder="Paste the SMS here"></textarea>
+  <div class="row">
+    <button id="go" type="button">Check message</button>
+    <span class="try">Try:
+      <button class="chip" type="button" data-t="Your parcel could not be delivered. Pay Rs 25 redelivery fee: bit.ly/3xYz">parcel fee</button>
+      <button class="chip" type="button" data-t="Congratulations! You have won Rs 25,00,000 in a lucky draw. Call 9876543210 to claim">prize</button>
+      <button class="chip" type="button" data-t="hey are we still meeting at 6? i'll bring the notes">friend</button>
+    </span>
+  </div>
+
+  <section id="out" aria-live="polite" hidden>
+    <p class="verdict"><span id="verdict"></span> <span id="score" class="score"></span></p>
+    <p class="muted">Words that moved the score most:</p>
+    <ul id="reasons"></ul>
+  </section>
+
+  <section class="limits">
+    <h2>Before you rely on it</h2>
+    <ul>
+      <li>It reads words, not links. It cannot tell whether a website is real. Never open a link or call a number from a message you were not expecting.</li>
+      <li>It learned from an English SMS dataset collected around 2012. Newer tricks, such as "I lost my phone, send money to this number", can get a low score.</li>
+      <li>On the held-out test it caught <span data-m="recall"></span> of spam and wrongly flagged <span data-m="fp"></span> of <span data-m="ham"></span> ordinary messages. Real-world numbers will be lower.</li>
+      <li>Your bank, delivery company or the government will never ask for an OTP, PIN or fee by SMS.</li>
+    </ul>
+  </section>
+  <footer><a href="https://github.com/PrafullJ0shi/scamscan">Source and method on GitHub</a> · MIT licence · data: UCI SMS Spam Collection (CC BY 4.0)</footer>
+</main>
+<script src="scamscan.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
