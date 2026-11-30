@@ -7,9 +7,9 @@ from __future__ import annotations
 import re
 
 URL_RE = re.compile(r"(https?://\S+|www\.\S+|\b[a-z0-9-]+\.(com|net|org|in|co|ly|me|info|xyz|link)\b\S*)")
-MONEY_RE = re.compile(r"[£$€₹]|\brs\.?(?=\s?\d)|\binr\b")
-LONGNUM_RE = re.compile(r"\d{5,}")
-NUM_RE = re.compile(r"\d+")
+MONEY_RE = re.compile(r"[£$€₹]|\brs\.?(?=\s?[0-9])|\binr\b")
+LONGNUM_RE = re.compile(r"[0-9]{5,}")
+NUM_RE = re.compile(r"[0-9]+")
 TOKEN_RE = re.compile(r"[a-z_]+|[!?]")
 
 

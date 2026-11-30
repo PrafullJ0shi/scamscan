@@ -1,0 +1,19 @@
+{
+  "messages": 5574,
+  "spam": 747,
+  "test_messages": 1115,
+  "accuracy": 0.991,
+  "precision": 0.986,
+  "recall": 0.9463,
+  "f1": 0.9658,
+  "roc_auc": 0.9963,
+  "confusion": {
+    "tn": 964,
+    "fp": 2,
+    "fn": 8,
+    "tp": 141
+  },
+  "cv5_f1_mean": 0.9661,
+  "cv5_f1_std": 0.0104,
+  "seed": 42
+}
