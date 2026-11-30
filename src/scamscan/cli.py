@@ -30,6 +30,10 @@ def main(argv: list[str] | None = None) -> int:
     c.add_argument("-m", "--model", type=Path, default=DEFAULT_MODEL)
     c.add_argument("--json", action="store_true", help="print JSON instead of text")
 
+    pr = sub.add_parser("probe", help="score a labelled TSV file (label<TAB>text) and print hits")
+    pr.add_argument("file", type=Path)
+    pr.add_argument("-m", "--model", type=Path, default=DEFAULT_MODEL)
+
     a = p.parse_args(argv)
     if a.cmd == "train":
         texts, labels = load(fetch())
@@ -58,6 +62,19 @@ def main(argv: list[str] | None = None) -> int:
                 verdict = "LIKELY SCAM" if r.scam else "looks ordinary"
                 why = ", ".join(f"{w} ({'+' if v > 0 else '-'})" for w, v in r.reasons)
                 print(f"{verdict:14} {r.score:6.1%}  {line[:60]}\n{'':22}because: {why}")
+    elif a.cmd == "probe":
+        checker = Checker.load(a.model)
+        right = total = 0
+        for line in a.file.read_text(encoding="utf-8").splitlines():
+            if not line.strip():
+                continue
+            label, _, text = line.partition("\t")
+            r = checker.check(text)
+            ok = r.scam == (label == "scam")
+            right += ok
+            total += 1
+            print(f"{'ok ' if ok else 'MISS'} {label:4} {r.score:6.1%}  {text[:70]}")
+        print(f"{right}/{total} correct")
     return 0
 
 
