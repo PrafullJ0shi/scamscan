@@ -1,7 +1,7 @@
 # Results
 
 All numbers come from `scamscan eval` (written to [metrics.json](metrics.json)) and
-`scamscan probe examples/probe.tsv`, run on 1 December 2026 with scikit-learn 1.x on Python 3.13.
+`scamscan probe examples/probe.tsv`, run on 1 December 2026 with scikit-learn 1.9.1 on Python 3.13.
 
 ## Held-out test (1,115 messages, 149 spam)
 
