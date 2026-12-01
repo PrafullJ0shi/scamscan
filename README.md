@@ -13,6 +13,8 @@
   <img alt="pytest: 12 passed" src="https://img.shields.io/badge/pytest-12%20passed-B4372B">
 </p>
 
+# scamscan: an offline SMS scam and phishing text message checker that explains its answer
+
 **scamscan** tells you whether a text message reads like a scam, and which words made it think
 so. It is a small TF-IDF and logistic regression model trained on 5,574 labelled SMS
 messages. The same model runs from the command line and inside a web page, with no server and
@@ -93,11 +95,22 @@ http.server 8000`) and open http://localhost:8000.
 
 Details: [docs/METHOD.md](docs/METHOD.md).
 
+```mermaid
+flowchart LR
+  M["text message"] --> T["placeholders for links,<br/>money, numbers"]
+  T --> F["TF-IDF<br/>words + word pairs"]
+  F --> L["logistic regression"]
+  L --> V["score, verdict and<br/>the words behind it"]
+  L -.->|"exported 170 KB JSON"| W["same model<br/>in the browser"]
+```
+
 ## Tests
 
 ```bash
 pytest -q
 ```
+
+Result on 1 December 2026: 12 passed, 0 failed.
 
 12 tests: tokenizer rules, agreement with scikit-learn to 1e-4, and agreement between the
 Python and browser engines to 1e-9 (needs Node.js; skipped without it).
@@ -118,6 +131,20 @@ tests/          pytest suite
 - [Roadmap](docs/ROADMAP.md)
 - [Changelog](CHANGELOG.md)
 - [Design notes](DESIGN.md)
+
+## Roadmap
+
+- Add a second, recent, openly licensed SMS dataset and re-run every number.
+- Hindi and Hinglish messages, in Latin and Devanagari script.
+- Separate bank-alert and OTP patterns so real alerts are not flagged.
+
+Full list: [docs/ROADMAP.md](docs/ROADMAP.md).
+
+## Limits
+
+- Trained on English SMS from around 2012; on 14 newer-style messages it got 9 right.
+- It wrongly flagged an OTP message and a real-looking bank debit alert, and missed a "lost my phone" text, a job scam and a courier impersonation.
+- It is a second opinion, not a guarantee, and it does not check where a link really goes.
 
 ## Data and credits
 
